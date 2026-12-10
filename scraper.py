@@ -37,6 +37,9 @@ PAGES_BASE_URL = "https://marketingimmobiliaremalfatti-max.github.io/leonessarss
 
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY")
 ANTHROPIC_MODEL = "claude-sonnet-5"
+# Sonnet 5 e 5.5 ragionano prima di rispondere e il ragionamento consuma max_tokens:
+# con 400 il testo poteva uscire tagliato o vuoto. La lunghezza la decide il prompt.
+ANTHROPIC_MAX_TOKENS = 4000
 
 AGENCY_NAME = "Immobiliare Leonessa"
 
@@ -287,7 +290,7 @@ Descrizione originale e dati tecnici: {raw_description}"""
             },
             json={
                 "model": ANTHROPIC_MODEL,
-                "max_tokens": 400,
+                "max_tokens": ANTHROPIC_MAX_TOKENS,
                 "messages": [{"role": "user", "content": prompt}],
             },
             timeout=30,
